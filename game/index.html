@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RONDE JAM — Clockround Duel</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="stage">
+  <div id="backdrop" aria-hidden="true">
+    <div class="tower tower-left"></div>
+    <div class="tower tower-right"></div>
+    <div class="moon-disc"></div>
+    <div id="stars"></div>
+    <div class="garden"></div>
+  </div>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <div>
+        <strong>RONDE JAM</strong>
+        <small>CLOCKROUND DUEL</small>
+      </div>
+    </div>
+    <div id="match-meta">
+      <span id="trick-label">Trick 1 / 10</span>
+      <span class="meta-dot">·</span>
+      <span id="target-label">First to 28 seals</span>
+      <span class="meta-dot">·</span>
+      <span id="deck-label">Deck 28</span>
+    </div>
+    <nav id="top-actions">
+      <button id="help-button" type="button">? Rules</button>
+      <button id="sound-button" type="button">♪ Sound on</button>
+      <button id="restart-button" type="button">↻ Restart</button>
+    </nav>
+  </header>
+
+  <main id="table">
+    <aside class="score-tower" id="rival-tower">
+      <div class="keeper-face" id="rival-face" aria-hidden="true">
+        <span class="keeper-hat"></span><span class="keeper-eyes">● ●</span><span class="keeper-mouth">⌒</span>
+      </div>
+      <h2 id="rival-name">Keeper Sinta</h2>
+      <p class="tower-role">RIVAL · OPEN HAND</p>
+      <div class="seal-total"><span id="rival-score">0</span><small>SEALS</small></div>
+      <div class="seal-track"><i id="rival-track"></i></div>
+      <p class="tower-stat" id="rival-stat">Tricks won 0</p>
+      <p class="chain-badge" id="rival-chain">No chain</p>
+    </aside>
+
+    <section id="playfield">
+      <div id="rival-hand-zone">
+        <div class="zone-label"><span>RIVAL HAND — every card face-up</span><b id="rival-intent">Reading the hour…</b></div>
+        <div id="rival-hand" class="hand rival-hand"></div>
+      </div>
+
+      <div id="trick-zone">
+        <div class="trick-slot-wrap">
+          <span class="slot-label">RIVAL PLAYS</span>
+          <div id="rival-slot" class="trick-slot"></div>
+        </div>
+
+        <div id="hour-wheel" aria-label="Trump suit wheel">
+          <div id="wheel-ring">
+            <span class="wheel-suit suit-sun" data-wheel="sun">☀</span>
+            <span class="wheel-suit suit-leaf" data-wheel="leaf">❧</span>
+            <span class="wheel-suit suit-moon" data-wheel="moon">☾</span>
+            <span class="wheel-suit suit-star" data-wheel="star">★</span>
+            <i id="wheel-hand"></i>
+          </div>
+          <div id="trump-readout">
+            <small>THIS HOUR · TRUMP</small>
+            <strong id="trump-name">☀ SUN</strong>
+            <span id="trump-next">next ❧ Leaf</span>
+          </div>
+        </div>
+
+        <div class="trick-slot-wrap">
+          <span class="slot-label">YOU PLAY</span>
+          <div id="player-slot" class="trick-slot"></div>
+        </div>
+      </div>
+
+      <div id="banner" role="status">Choose a card.</div>
+      <div id="combo-line" aria-live="polite"></div>
+
+      <div id="player-hand-zone">
+        <div class="zone-label">
+          <span>YOUR HAND — click a glowing card, or press 1–6</span>
+          <b id="legal-hint">You lead this trick</b>
+        </div>
+        <div id="player-hand" class="hand player-hand"></div>
+      </div>
+    </section>
+
+    <aside class="score-tower" id="player-tower">
+      <div class="keeper-face player-face" aria-hidden="true">
+        <span class="keeper-hat"></span><span class="keeper-eyes">● ●</span><span class="keeper-mouth">⌒</span>
+      </div>
+      <h2>You</h2>
+      <p class="tower-role">CHALLENGER</p>
+      <div class="seal-total"><span id="player-score">0</span><small>SEALS</small></div>
+      <div class="seal-track"><i id="player-track"></i></div>
+      <p class="tower-stat" id="player-stat">Tricks won 0</p>
+      <p class="chain-badge" id="player-chain">No chain</p>
+      <div id="log-box">
+        <h3>TABLE LOG</h3>
+        <ol id="log-list"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <p class="title-kicker">THE GARDEN CLOCK STRIKES · AN OPEN-HAND CARD DUEL</p>
+      <h1>RONDE<br><span>JAM</span></h1>
+      <p class="title-sub">CLOCKROUND DUEL</p>
+      <p class="title-pitch">
+        Every hour crowns a new trump suit. Your rival's hand lies face-up —
+        read it, bait the Crown, chain your wins, and reach <b>28 seals</b> first.
+      </p>
+      <div class="suit-strip" aria-hidden="true">
+        <span class="strip-suit suit-sun"><b>☀</b> SUN</span><i>→</i>
+        <span class="strip-suit suit-leaf"><b>❧</b> LEAF</span><i>→</i>
+        <span class="strip-suit suit-moon"><b>☾</b> MOON</span><i>→</i>
+        <span class="strip-suit suit-star"><b>★</b> STAR</span><i>↺</i>
+      </div>
+      <div class="rival-picker" role="group" aria-label="Choose your rival">
+        <button type="button" class="rival-choice" data-rival="apprentice">
+          <b>☀ Bimo</b><span>Apprentice · forgiving</span>
+        </button>
+        <button type="button" class="rival-choice chosen" data-rival="keeper">
+          <b>☾ Sinta</b><span>Keeper · sharp</span>
+        </button>
+        <button type="button" class="rival-choice" data-rival="grand">
+          <b>★ Laras</b><span>Grand Keeper · ruthless</span>
+        </button>
+      </div>
+      <button id="start-button" type="button">▶ &nbsp;Ring the first hour</button>
+      <p class="title-keys">Mouse: click a card &nbsp;·&nbsp; Keys 1–6 play &nbsp;·&nbsp; ←/→ + Enter &nbsp;·&nbsp; H rules &nbsp;·&nbsp; M mute</p>
+      <div class="title-rules">
+        <span><b class="tag-spark">2 SPARK</b> lose with it: +2 seals, it sets next trump</span>
+        <span><b class="tag-bell">7 BELL</b> win with it: +2 seals</span>
+        <span><b class="tag-crown">♛ CROWN</b> win with it: steal 2 seals</span>
+      </div>
+    </div>
+    <div class="title-fan" id="title-fan" aria-hidden="true"></div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="end-card">
+      <p class="end-kicker" id="end-kicker">THE LAST HOUR STRIKES</p>
+      <h2 id="end-title">YOU WIN</h2>
+      <p id="end-story">The garden clock bows to you.</p>
+      <div class="end-score">
+        <div><small>YOU</small><strong id="end-player">28</strong></div>
+        <span class="end-versus">—</span>
+        <div><small id="end-rival-name">SINTA</small><strong id="end-rival">17</strong></div>
+      </div>
+      <ul id="end-stats"></ul>
+      <div class="end-actions">
+        <button id="again-button" type="button">↻ &nbsp;Duel again</button>
+        <button id="menu-button" type="button">Change rival</button>
+      </div>
+      <p class="title-keys">Press R to duel again</p>
+    </div>
+    <div id="confetti" aria-hidden="true"></div>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <div class="help-card">
+      <h2>How the Clockround works</h2>
+      <ol>
+        <li><b>Open hands.</b> Both hands are face-up. The rival's intent line tells you what they guard — counter it.</li>
+        <li><b>The hour turns.</b> Trump rotates ☀ Sun → ❧ Leaf → ☾ Moon → ★ Star every trick. Trump beats the led suit; the led suit beats anything else; higher rank wins inside a suit.</li>
+        <li><b>Answering a lead:</b> follow the led suit or break in with trump. Only if you hold neither may you throw anything away.</li>
+        <li><b>Winning a trick</b> earns 3 seals, plus combos: <b>Chain</b> +2 (win twice with the same suit), <b>Break</b> +2 (trump steals a led trick), <b>Needle</b> +3 (win by exactly one rank).</li>
+        <li><b>Special ranks:</b> 2 <b>Spark</b> — lose with it for +2 seals and its suit becomes next trump. 7 <b>Bell</b> — win with it for +2. ♛ <b>Crown</b> (11) — win with it to steal 2 seals.</li>
+        <li><b>First to 28 seals</b> wins; after 10 tricks the higher total takes the clock. Both draw back to six cards after each trick.</li>
+      </ol>
+      <button id="help-close" type="button">Back to the table</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
